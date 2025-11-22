@@ -1,3 +1,134 @@
-baseURL = 'http://example.org/'
-languageCode = 'en-us'
-title = 'My New Hugo Site'
+baseURL = "https://all-knowledge.com/"  # Your future domain
+languageCode = "en-us"
+title = "all-knowledge"
+theme = "PaperMod"  # Activates the theme
+
+# Pagination
+paginate = 10  # Number of posts per page
+
+# Enable features
+enableRobotsTXT = true  # SEO
+enableEmoji = true  # Emoji support 🎵
+
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  
+  [[menu.main]]
+    name = "Articles"
+    url = "/articles/"
+    weight = 2
+  
+  [[menu.main]]
+    name = "Poetry"
+    url = "/poetry/"
+    weight = 3
+  
+  [[menu.main]]
+    name = "Music"
+    url = "/music/"
+    weight = 4
+
+  [[menu.main]]
+    name = "Apps"
+    url = "/apps/"
+    weight = 5
+  
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 6
+  
+  [[menu.main]]
+    name = "Archive"
+    url = "/archives/"
+    weight = 7
+  
+  [[menu.main]]
+    name = "Search"
+    url = "/search/"
+    weight = 8
+
+[params]
+  # Site description
+  description = "A collection of articles, poetry, and music"
+  author = "james boder"  # Change this
+  
+  # Dark mode settings
+  defaultTheme = "dark"  # Start in dark mode
+  disableThemeToggle = false  # Allow users to switch
+  
+  # Show features
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  
+  # Table of contents
+  ShowToc = true
+  TocOpen = false  # Collapsed by default
+  
+  # Comments (placeholder for later)
+  comments = false  # We'll enable this later
+
+[params.profileMode]
+  enabled = true
+  title = "all-knowledge"
+  subtitle = "Articles • Poetry • Music"
+  imageUrl = ""  # Add profile image later
+  imageWidth = 120
+  imageHeight = 120
+  
+  [[params.profileMode.buttons]]
+    name = "Articles"
+    url = "/articles/"
+  
+  [[params.profileMode.buttons]]
+    name = "Poetry"
+    url = "/poetry/"
+  
+  [[params.profileMode.buttons]]
+    name = "Music"
+    url = "/music/"
+
+  [[params.profileMode.buttons]]
+    name = "Apps"
+    url = "/apps/"
+
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/yourusername"
+  
+  [[params.socialIcons]]
+    name = "twitter"
+    url = "https://twitter.com/yourusername"
+  
+  [[params.socialIcons]]
+    name = "spotify"
+    url = "https://open.spotify.com/user/yourusername"
+  
+  [[params.socialIcons]]
+    name = "soundcloud"
+    url = "https://soundcloud.com/yourusername"
+
+[outputs]
+  home = ["HTML", "JSON"]      # Homepage: HTML + JSON (for search)
+  section = ["HTML"]           # Section pages: HTML only (no RSS)
+  taxonomy = ["HTML"]          # Taxonomy pages: HTML only (no RSS)
+  term = ["HTML"]              # Term pages: HTML only (no RSS)
+
+[markup]
+  [markup.highlight]
+    style = "monokai"  # Dark code theme
+    lineNos = true
+    lineNumbersInTable = true
+  
+  [markup.goldmark.renderer]
+    unsafe = true  # Allow HTML in markdown (for embeds)
+
